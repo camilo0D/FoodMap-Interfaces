@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-plan-de-gobernanza-y-tablero-de-métricas">FoodMap — Plan
+de gobernanza y tablero de métricas</h1>
+<h2 id="gobernanza-del-contenido">Gobernanza del contenido</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rol</th>
+<th>Responsabilidad</th>
+<th>Decide sobre</th>
+<th>Se apoya en</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Responsable de contenido</td>
+<td>Mantiene la guía de estilo y el glosario</td>
+<td>Qué regla cambia y cuándo</td>
+<td>Guía de estilo</td>
+</tr>
+<tr class="even">
+<td>Desarrollador</td>
+<td>Aplica los textos en el código y publica</td>
+<td>Cuándo sale la versión</td>
+<td>Revisión antes de cada versión</td>
+</tr>
+<tr class="odd">
+<td>Administrador de catálogo</td>
+<td>Carga y corrige restaurantes, categorías y platos</td>
+<td>Formato de nombres y fotos</td>
+<td>Comando de carga del catálogo</td>
+</tr>
+<tr class="even">
+<td>Dueño de restaurante</td>
+<td>Mantiene su menú, precios y horario</td>
+<td>Su propio contenido</td>
+<td>Panel del restaurante</td>
+</tr>
+<tr class="odd">
+<td>Moderador</td>
+<td>Revisa reseñas reportadas</td>
+<td>Ocultar o dejar visible</td>
+<td>Política de reseñas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flujo de aprobación de un texto nuevo de
+interfaz</strong></p>
+<ol type="1">
+<li>Se redacta con la guía de estilo y el glosario.</li>
+<li>Se revisa contra la lista: tuteo, verbo primero, «Aún no…» en
+vacíos, sin emojis en errores, etiqueta accesible en controles.</li>
+<li>Se publica en <code>main</code> y se despliega en la siguiente
+versión de la app.</li>
+<li>Si el texto genera dudas o errores, se registra y entra en la
+siguiente revisión.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Frecuencia</th>
+<th>Revisión</th>
+<th>Responsable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cada versión de la app</td>
+<td>Textos nuevos contra la guía</td>
+<td>Responsable de contenido</td>
+</tr>
+<tr class="even">
+<td>Cada mes</td>
+<td>Reseñas reportadas y catálogo sin dueño</td>
+<td>Moderador y administrador</td>
+</tr>
+<tr class="odd">
+<td>Cada trimestre</td>
+<td>Contraste y etiquetas accesibles; glosario</td>
+<td>Responsable de contenido</td>
+</tr>
+<tr class="even">
+<td>Cada año</td>
+<td>Estrategia de contenido completa</td>
+<td>Todo el equipo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tablero-de-métricas">Tablero de métricas</h2>
+<p>Los valores actuales salen de la revisión del código y del catálogo
+de producción del 7 de diciembre de 2026; las metas son propuestas.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th>Cómo se mide</th>
+<th>Valor actual</th>
+<th>Meta</th>
+<th>Frecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estados vacíos con «Todavía no»</td>
+<td>Búsqueda en el código</td>
+<td>3</td>
+<td>0</td>
+<td>Cada versión</td>
+</tr>
+<tr class="even">
+<td>Controles con etiqueta accesible</td>
+<td>Revisión de accessibilityLabel</td>
+<td>3 usos en total</td>
+<td>Todos los botones de icono</td>
+<td>Cada versión</td>
+</tr>
+<tr class="odd">
+<td>Textos con emojis en errores</td>
+<td>Búsqueda en el código</td>
+<td>30 emojis en toda la interfaz; por clasificar</td>
+<td>0 en errores</td>
+<td>Cada versión</td>
+</tr>
+<tr class="even">
+<td>Pares de color que cumplen AA</td>
+<td>Cálculo de contraste</td>
+<td>Texto de botón: 0 de 6 acentos</td>
+<td>6 de 6</td>
+<td>Cada trimestre</td>
+</tr>
+<tr class="odd">
+<td>Platos cargados en el catálogo</td>
+<td>Consulta a la base de datos</td>
+<td>0</td>
+<td>Al menos 10 por restaurante activo</td>
+<td>Cada mes</td>
+</tr>
+<tr class="even">
+<td>Restaurantes sin dueño asignado</td>
+<td>Consulta a la base de datos</td>
+<td>Por consultar</td>
+<td>0</td>
+<td>Cada mes</td>
+</tr>
+<tr class="odd">
+<td>Registros completados sin ayuda</td>
+<td>Prueba con usuarios</td>
+<td>Sin medir</td>
+<td>8 de 8 participantes</td>
+<td>Cada trimestre</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-prototipo-de-contenido">FoodMap — Prototipo de
+contenido</h1>
+<h2 id="microcopy-por-pantalla">Microcopy por pantalla</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pantalla</th>
+<th>Elemento</th>
+<th>Actual</th>
+<th>Propuesto</th>
+<th>Por qué cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Login</td>
+<td>Enlace</td>
+<td>«← Volver al inicio»</td>
+<td>Botón de retroceso con etiqueta «Volver al inicio»</td>
+<td>La flecha de texto se lee como símbolo</td>
+</tr>
+<tr class="even">
+<td>Login</td>
+<td>Placeholder de correo</td>
+<td>«tu@correo.com»</td>
+<td>«ejemplo@correo.com»</td>
+<td>«tu» parece instrucción</td>
+</tr>
+<tr class="odd">
+<td>Registro</td>
+<td>Placeholder de usuario</td>
+<td>«Tu nombre de usuario»</td>
+<td>«Sin espacios, mínimo 3 letras»</td>
+<td>Dice la regla antes del error</td>
+</tr>
+<tr class="even">
+<td>Registro</td>
+<td>Error de usuario</td>
+<td>«El usuario debe tener al menos 3 caracteres.»</td>
+<td>«El usuario necesita al menos 3 caracteres.»</td>
+<td>Verbo más cercano</td>
+</tr>
+<tr class="odd">
+<td>Recuperar contraseña</td>
+<td>Error de envío</td>
+<td>«No pudimos enviar el código. Intenta de nuevo.»</td>
+<td>«No pudimos enviar el código. Revisa tu conexión e intenta de
+nuevo.»</td>
+<td>Añade una causa posible</td>
+</tr>
+<tr class="even">
+<td>Restaurantes</td>
+<td>Estado vacío</td>
+<td>«No hay restaurantes con estos filtros»</td>
+<td>«Aún no hay restaurantes con estos filtros. Prueba quitando
+alguno.»</td>
+<td>Mismo patrón y acción siguiente</td>
+</tr>
+<tr class="odd">
+<td>Empleado</td>
+<td>Sin permisos</td>
+<td>«Todavía no tienes permisos. Pídele a tu jefe que te los active y
+vuelve a abrir la app.»</td>
+<td>«Aún no tienes permisos. Pídele a tu jefe que te los active y vuelve
+a abrir la app.»</td>
+<td>Unifica «Aún no»</td>
+</tr>
+<tr class="even">
+<td>Reportes</td>
+<td>Estado vacío</td>
+<td>«Todavía no hay ventas cobradas en este mes.»</td>
+<td>«Aún no hay ventas cobradas este mes. Cobra la primera desde
+Ventas.»</td>
+<td>Unifica y da siguiente paso</td>
+</tr>
+<tr class="odd">
+<td>Reseña</td>
+<td>Error de calificación</td>
+<td>«Elige una calificación de 1 a 5 estrellas.»</td>
+<td>Sin cambio</td>
+<td>Ya cumple la guía</td>
+</tr>
+<tr class="even">
+<td>Ventas</td>
+<td>Error de efectivo</td>
+<td>«El efectivo recibido no alcanza para el total.»</td>
+<td>Sin cambio</td>
+<td>Ya cumple la guía</td>
+</tr>
+</tbody>
+</table>
+<h2 id="flujo-conversacional-propuesto">Flujo conversacional
+propuesto</h2>
+<p>FoodMap no tiene hoy un asistente. Esta sección es una propuesta de
+diseño de cuatro turnos.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Turno</th>
+<th>El asistente dice</th>
+<th>Si el usuario responde</th>
+<th>Siguiente paso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Saludo</td>
+<td>«¡Hola! Soy el asistente de FoodMap. ¿Qué se te antoja hoy?»</td>
+<td>Elige una categoría</td>
+<td>Turno 2</td>
+</tr>
+<tr class="even">
+<td>1. Saludo</td>
+<td>Mismo mensaje</td>
+<td>Escribe algo que no entiende</td>
+<td>«No te entendí bien. Elige una de estas opciones:» y muestra
+categorías</td>
+</tr>
+<tr class="odd">
+<td>2. Ubicación</td>
+<td>«¿Quieres ver lo que hay cerca de ti?»</td>
+<td>Sí y da permiso</td>
+<td>Turno 3 con distancia</td>
+</tr>
+<tr class="even">
+<td>2. Ubicación</td>
+<td>Mismo mensaje</td>
+<td>No da permiso</td>
+<td>«Sin problema. Te muestro todos los restaurantes de la
+categoría.»</td>
+</tr>
+<tr class="odd">
+<td>3. Resultados</td>
+<td>«Encontré 3 lugares para ti.» y tarjetas</td>
+<td>Abre un restaurante</td>
+<td>Ficha del restaurante</td>
+</tr>
+<tr class="even">
+<td>3. Resultados</td>
+<td>«Aún no hay restaurantes en esta categoría.»</td>
+<td>Cualquier respuesta</td>
+<td>Ofrece otra categoría</td>
+</tr>
+<tr class="odd">
+<td>4. Cierre</td>
+<td>«¿Te sirvió? Cuéntanos tu experiencia cuando vayas.»</td>
+<td>Toca «Dejar reseña»</td>
+<td>Formulario de reseña de 1 a 5 estrellas</td>
+</tr>
+</tbody>
+</table>
+<p>Reglas: el asistente nunca promete domicilios ni pagos, y ante un
+error siempre ofrece una salida con botones.</p>
+</body>
+</html>

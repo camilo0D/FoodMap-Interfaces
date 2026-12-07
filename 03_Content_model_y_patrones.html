@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-content-model-y-patrones-de-contenido">FoodMap — Content
+model y patrones de contenido</h1>
+<h2 id="content-model">Content model</h2>
+<p>FoodMap maneja dos familias de contenido: el que ven los comensales
+(restaurantes, platos, reseñas) y el que usa el negocio (ventas, caja,
+clientes, gastos, empleados). Todas heredan de un tipo base con
+identificador, estado y borrado lógico.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo de contenido</th>
+<th>Atributos principales</th>
+<th>Se relaciona con</th>
+<th>Quién lo escribe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Categoría de restaurante</td>
+<td>Nombre, icono</td>
+<td>Muchos restaurantes</td>
+<td>Administrador</td>
+</tr>
+<tr class="even">
+<td>Restaurante</td>
+<td>Nombre, descripción, teléfono, dirección, imagen (URL), ubicación
+(latitud y longitud), horario, calificación promedio, dueño</td>
+<td>Una categoría, muchos platos, muchas reseñas</td>
+<td>Dueño o administrador</td>
+</tr>
+<tr class="odd">
+<td>Plato</td>
+<td>Nombre, descripción, precio, imagen, disponible</td>
+<td>Un restaurante</td>
+<td>Dueño</td>
+</tr>
+<tr class="even">
+<td>Reseña</td>
+<td>Calificación de 1 a 5, comentario</td>
+<td>Un restaurante y un usuario</td>
+<td>Comensal</td>
+</tr>
+<tr class="odd">
+<td>Favorito</td>
+<td>Restaurante guardado</td>
+<td>Un usuario y un restaurante</td>
+<td>Comensal</td>
+</tr>
+<tr class="even">
+<td>Venta</td>
+<td>Tipo (mostrador, mesa, domicilio), situación, mesa, nota, subtotal,
+propina, total, medio de pago (efectivo o transferencia)</td>
+<td>Un restaurante, una caja, un cliente, muchos ítems</td>
+<td>Dueño o empleado</td>
+</tr>
+<tr class="odd">
+<td>Ítem de venta</td>
+<td>Nombre, precio unitario, cantidad, subtotal</td>
+<td>Una venta y un plato</td>
+<td>Sistema</td>
+</tr>
+<tr class="even">
+<td>Caja</td>
+<td>Base inicial, totales, efectivo esperado y contado, diferencia, nota
+de cierre</td>
+<td>Un restaurante, muchas ventas</td>
+<td>Dueño o empleado</td>
+</tr>
+<tr class="odd">
+<td>Cliente</td>
+<td>Nombre, teléfono, direcciones, notas, cumpleaños</td>
+<td>Un restaurante</td>
+<td>Dueño o empleado</td>
+</tr>
+<tr class="even">
+<td>Gasto</td>
+<td>Categoría (insumos, servicios, arriendo, nómina, otros),
+descripción, monto, fecha, medio de pago</td>
+<td>Un restaurante</td>
+<td>Dueño o empleado</td>
+</tr>
+<tr class="odd">
+<td>Inventario</td>
+<td>Control de stock, cantidad, stock mínimo, costo, unidad</td>
+<td>Un plato</td>
+<td>Dueño</td>
+</tr>
+<tr class="even">
+<td>Empleado</td>
+<td>Permisos de vender y de gastos y clientes</td>
+<td>Un restaurante y un usuario</td>
+<td>Dueño</td>
+</tr>
+<tr class="odd">
+<td>Usuario</td>
+<td>Nombre de usuario, correo, nombre, roles</td>
+<td>Rol (usuario, restaurante, empleado, admin)</td>
+<td>Cada persona</td>
+</tr>
+</tbody>
+</table>
+<p>Regla de modelado: cada dato vive en un solo tipo. El medio de pago
+solo admite dos valores cerrados, «Efectivo» y «Transferencia».</p>
+<h2 id="tabla-resumen-de-patrones-de-contenido">Tabla resumen de
+patrones de contenido</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Patrón</th>
+<th>Dónde se usa</th>
+<th>Regla</th>
+<th>Ejemplo real</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bienvenida</td>
+<td>Onboarding y login</td>
+<td>Título con beneficio, frase corta de apoyo</td>
+<td>«Bienvenido de nuevo» + «Inicia sesión en tu cuenta de
+FoodMap.»</td>
+</tr>
+<tr class="even">
+<td>Etiqueta de campo</td>
+<td>Formularios</td>
+<td>Sustantivo, sin dos puntos, una línea</td>
+<td>«Correo electrónico o usuario»</td>
+</tr>
+<tr class="odd">
+<td>Ejemplo en campo</td>
+<td>Formularios</td>
+<td>Muestra el formato, no repite la etiqueta</td>
+<td>«Mínimo 8 caracteres»</td>
+</tr>
+<tr class="even">
+<td>Error de validación</td>
+<td>Formularios</td>
+<td>Imperativo, qué corregir y un ejemplo</td>
+<td>«Escribe un precio válido, por ejemplo 25000.»</td>
+</tr>
+<tr class="odd">
+<td>Error de carga</td>
+<td>Listados y perfil</td>
+<td>«No pudimos…» más lo que falló</td>
+<td>«No pudimos cargar los restaurantes.»</td>
+</tr>
+<tr class="even">
+<td>Estado vacío</td>
+<td>Listados</td>
+<td>«Aún no…» más la acción siguiente</td>
+<td>«Aún no tienes clientes. Agrega el primero.»</td>
+</tr>
+<tr class="odd">
+<td>Llamada a la acción</td>
+<td>Botones</td>
+<td>Infinitivo, máximo 3 palabras</td>
+<td>«Crear mi cuenta»</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

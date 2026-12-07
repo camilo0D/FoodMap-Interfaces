@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-guía-de-estilo-y-voice-tone-chart">FoodMap — Guía de
+estilo y voice &amp; tone chart</h1>
+<h2 id="voice-tone-chart">Voice &amp; tone chart</h2>
+<p>La voz de FoodMap es la de un vecino que conoce bien la ciudad:
+cercano, claro, útil y honesto. La voz no cambia; el tono sí.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Rasgo</th>
+<th>Somos</th>
+<th>No somos</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cercano</td>
+<td>Hablamos de tú, con frases cortas</td>
+<td>Formales ni burocráticos</td>
+<td>«Tu opinión ayuda a otros»</td>
+</tr>
+<tr class="even">
+<td>Claro</td>
+<td>Una idea por frase, verbo al inicio</td>
+<td>Técnicos ni ambiguos</td>
+<td>«Escribe el nombre del plato.»</td>
+</tr>
+<tr class="odd">
+<td>Útil</td>
+<td>Siempre decimos qué hacer después</td>
+<td>Vagos</td>
+<td>«Agrega al menos un producto.»</td>
+</tr>
+<tr class="even">
+<td>Honesto</td>
+<td>Asumimos el fallo del sistema</td>
+<td>Culpamos al usuario</td>
+<td>«No pudimos cargar tu perfil.»</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Momento</th>
+<th>Estado del usuario</th>
+<th>Tono</th>
+<th>Energía</th>
+<th>Humor</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Descubrir</td>
+<td>Curioso</td>
+<td>Entusiasta</td>
+<td>Alta</td>
+<td>Ligero</td>
+<td>«Explora joyas gastronómicas seleccionadas para ti»</td>
+</tr>
+<tr class="even">
+<td>Registrarse</td>
+<td>Cauteloso</td>
+<td>Amable y directo</td>
+<td>Media</td>
+<td>Ninguno</td>
+<td>«Descubre restaurantes cerca de ti o muestra el tuyo.»</td>
+</tr>
+<tr class="odd">
+<td>Cobrar una venta</td>
+<td>Con prisa</td>
+<td>Neutro y breve</td>
+<td>Baja</td>
+<td>Ninguno</td>
+<td>«El efectivo recibido no alcanza para el total.»</td>
+</tr>
+<tr class="even">
+<td>Error del sistema</td>
+<td>Molesto</td>
+<td>Sereno y respetuoso</td>
+<td>Baja</td>
+<td>Ninguno</td>
+<td>«No pudimos cargar los restaurantes.»</td>
+</tr>
+<tr class="odd">
+<td>Confirmar borrado</td>
+<td>Alerta</td>
+<td>Serio</td>
+<td>Baja</td>
+<td>Ninguno</td>
+<td>Dice qué se borra y que no se puede deshacer</td>
+</tr>
+<tr class="even">
+<td>Celebrar</td>
+<td>Satisfecho</td>
+<td>Alegre</td>
+<td>Alta</td>
+<td>Ligero</td>
+<td>«¡Me encantó!»</td>
+</tr>
+</tbody>
+</table>
+<p>Las columnas de energía y humor siguen dos de las cuatro dimensiones
+de tono de Nielsen Norman Group (humor, formalidad, respeto y
+entusiasmo).</p>
+<h2 id="guía-de-estilo">Guía de estilo</h2>
+<ol type="1">
+<li>Tutea siempre. No uses «usted».</li>
+<li>Pon el verbo primero en las instrucciones: «Escribe…», «Elige…»,
+«Indica…», «Agrega…».</li>
+<li>Usa infinitivo en los botones («Iniciar sesión», «Crear mi cuenta»)
+e imperativo en los enlaces dentro de frases («Inicia sesión»).</li>
+<li>Escribe los estados vacíos con «Aún no…» y termina con la acción
+siguiente.</li>
+<li>Escribe los errores de carga con «No pudimos…». Nunca «Error» a
+secas ni culpes al usuario.</li>
+<li>Una oración por mensaje y menos de 20 palabras.</li>
+<li>Sin emojis en errores, formularios ni pantallas de caja. Uno
+permitido en celebración.</li>
+<li>Sin flechas de texto («←»). Usa un icono con etiqueta
+accesible.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Regla</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mayúsculas</td>
+<td>Solo la primera palabra y los nombres propios</td>
+<td>«Nuevo empleado»</td>
+</tr>
+<tr class="even">
+<td>Signos de apertura</td>
+<td>Siempre ¿ y ¡ de apertura</td>
+<td>«¿Olvidaste tu contraseña?»</td>
+</tr>
+<tr class="odd">
+<td>Moneda</td>
+<td>Pesos colombianos, sin decimales, con separador de miles</td>
+<td>$25.000</td>
+</tr>
+<tr class="even">
+<td>Fechas</td>
+<td>AAAA-MM-DD en campos; «7 de diciembre» en texto</td>
+<td>1990-05-20</td>
+</tr>
+<tr class="odd">
+<td>Marca</td>
+<td>«FoodMap», una palabra</td>
+<td>FoodMap</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Usamos</th>
+<th>No usamos</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Restaurante</td>
+<td>Local, negocio, comercio</td>
+<td>Es la palabra que busca el comensal</td>
+</tr>
+<tr class="even">
+<td>Reseña</td>
+<td>Comentario, review</td>
+<td>Coincide con el producto</td>
+</tr>
+<tr class="odd">
+<td>Plato</td>
+<td>Producto, ítem</td>
+<td>En la carta; «producto» solo en caja</td>
+</tr>
+<tr class="even">
+<td>Iniciar sesión</td>
+<td>Entrar, loguearse</td>
+<td>Estándar de la app</td>
+</tr>
+<tr class="odd">
+<td>Cuenta</td>
+<td>Perfil (para el acceso)</td>
+<td>Evita confundir con datos públicos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="antes-y-después">Antes y después</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situación</th>
+<th>Antes</th>
+<th>Después</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reporte sin datos</td>
+<td>«Todavía no hay ventas cobradas en este mes.»</td>
+<td>«Aún no hay ventas cobradas este mes. Cobra la primera desde
+Ventas.»</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Filtro sin resultados</td>
+<td>«No hay restaurantes con estos filtros»</td>
+<td>«Aún no hay restaurantes con estos filtros. Prueba quitando
+alguno.»</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Enlace de retroceso</td>
+<td>«← Volver al inicio»</td>
+<td>Icono de retroceso con etiqueta «Volver al inicio»</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

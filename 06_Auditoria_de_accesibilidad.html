@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-auditoría-de-accesibilidad-wcag-2.2">FoodMap — Auditoría
+de accesibilidad (WCAG 2.2)</h1>
+<h2 id="alcance-y-método">Alcance y método</h2>
+<p>La app móvil de FoodMap no cumple el nivel AA de WCAG 2.2 en
+contraste, y casi no declara etiquetas para lectores de pantalla. Esta
+auditoría mide el contraste con la fórmula oficial y revisa el código;
+no incluye pruebas con personas ni con TalkBack.</p>
+<p><strong>Qué se revisó:</strong> la paleta de color
+(<code>src/theme/palette.ts</code>, 6 acentos en modo claro y oscuro);
+el código de 46 pantallas y 31 componentes; los textos de error y
+estados vacíos.</p>
+<p><strong>Cómo se midió:</strong> relación de contraste con la fórmula
+de luminancia relativa de WCAG. AA exige 4,5 a 1 para texto normal y 3 a
+1 para texto grande y componentes de interfaz.</p>
+<p><strong>Qué no se verificó:</strong> tamaño de zonas táctiles, orden
+del foco con TalkBack, escalado de texto del sistema y comportamiento en
+dispositivo físico.</p>
+<h2 id="resultados-de-contraste">Resultados de contraste</h2>
+<p>El texto blanco sobre el color de acento falla AA en los seis
+acentos. El mejor caso es 4,23 (rojo y morado) y el peor 3,06 (naranja,
+el acento por defecto).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Acento</th>
+<th>Blanco sobre botón</th>
+<th>Acento sobre superficie, claro</th>
+<th>Acento sobre superficie, oscuro</th>
+<th>Resultado del botón</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Naranja</td>
+<td>3,06</td>
+<td>3,06</td>
+<td>5,23</td>
+<td>Falla AA texto</td>
+</tr>
+<tr class="even">
+<td>Rojo</td>
+<td>4,23</td>
+<td>4,23</td>
+<td>3,88</td>
+<td>Falla AA texto</td>
+</tr>
+<tr class="odd">
+<td>Rosa</td>
+<td>3,96</td>
+<td>3,96</td>
+<td>4,10</td>
+<td>Falla AA texto</td>
+</tr>
+<tr class="even">
+<td>Morado</td>
+<td>4,23</td>
+<td>4,23</td>
+<td>3,82</td>
+<td>Falla AA texto</td>
+</tr>
+<tr class="odd">
+<td>Azul</td>
+<td>3,94</td>
+<td>3,94</td>
+<td>4,09</td>
+<td>Falla AA texto</td>
+</tr>
+<tr class="even">
+<td>Verde</td>
+<td>3,41</td>
+<td>3,41</td>
+<td>4,72</td>
+<td>Falla AA texto</td>
+</tr>
+</tbody>
+</table>
+<p>Otros pares con acento naranja:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Par</th>
+<th>Modo</th>
+<th>Relación</th>
+<th>Umbral</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Texto principal sobre fondo</td>
+<td>Claro</td>
+<td>15,81</td>
+<td>4,5</td>
+<td>Pasa</td>
+</tr>
+<tr class="even">
+<td>Texto secundario sobre fondo</td>
+<td>Claro</td>
+<td>4,48</td>
+<td>4,5</td>
+<td>Falla por 0,02</td>
+</tr>
+<tr class="odd">
+<td>Texto secundario sobre superficie</td>
+<td>Claro</td>
+<td>4,88</td>
+<td>4,5</td>
+<td>Pasa</td>
+</tr>
+<tr class="even">
+<td>Texto secundario sobre fondo</td>
+<td>Oscuro</td>
+<td>6,54</td>
+<td>4,5</td>
+<td>Pasa</td>
+</tr>
+<tr class="odd">
+<td>Acento sobre chip (fondo suave)</td>
+<td>Claro</td>
+<td>2,57</td>
+<td>3</td>
+<td>Falla</td>
+</tr>
+<tr class="even">
+<td>Estrella de calificación sobre superficie</td>
+<td>Claro</td>
+<td>1,85</td>
+<td>3</td>
+<td>Falla</td>
+</tr>
+<tr class="odd">
+<td>Borde sobre superficie</td>
+<td>Claro</td>
+<td>1,35</td>
+<td>3</td>
+<td>Falla</td>
+</tr>
+<tr class="even">
+<td>Texto del héroe (blanco al 92%) sobre naranja</td>
+<td>Claro</td>
+<td>2,81</td>
+<td>4,5</td>
+<td>Falla</td>
+</tr>
+</tbody>
+</table>
+<p>El texto secundario sobre el fondo falla en los seis acentos en modo
+claro, con valores entre 4,36 y 4,48.</p>
+<h2 id="hallazgos-por-criterio-wcag-2.2">Hallazgos por criterio WCAG
+2.2</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N.º</th>
+<th>Criterio</th>
+<th>Nivel</th>
+<th>Hallazgo</th>
+<th>Evidencia</th>
+<th>Severidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1.4.3 Contraste (mínimo)</td>
+<td>AA</td>
+<td>Texto blanco sobre el acento no llega a 4,5</td>
+<td>3,06 a 4,23</td>
+<td>Alta</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4.1.2 Nombre, función, valor</td>
+<td>A</td>
+<td>Casi ningún control declara etiqueta accesible</td>
+<td>3 usos de accessibilityLabel</td>
+<td>Alta</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1.4.3 Contraste (mínimo)</td>
+<td>AA</td>
+<td>Texto secundario sobre fondo en modo claro</td>
+<td>4,36 a 4,48</td>
+<td>Media</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1.4.11 Contraste no textual</td>
+<td>AA</td>
+<td>Borde de campos y estrellas sin contraste</td>
+<td>Borde 1,35; estrella 1,85</td>
+<td>Media</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>1.4.11 Contraste no textual</td>
+<td>AA</td>
+<td>Chip con acento sobre fondo suave</td>
+<td>2,57 (naranja) y 2,86 (verde) en modo claro</td>
+<td>Media</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>1.1.1 Contenido no textual</td>
+<td>A</td>
+<td>Emojis y flechas «←» dentro del texto</td>
+<td>30 emojis y 9 flechas</td>
+<td>Media</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>2.5.8 Tamaño de objetivo (mínimo)</td>
+<td>AA</td>
+<td>Zonas táctiles no medidas</td>
+<td>Sin evidencia</td>
+<td>Por verificar</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>1.4.4 Cambio de tamaño del texto</td>
+<td>AA</td>
+<td>Escalado del texto del sistema no probado</td>
+<td>Sin evidencia</td>
+<td>Por verificar</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>3.3.8 Autenticación accesible (mínimo)</td>
+<td>AA</td>
+<td>No se verificó si el campo de contraseña permite pegar</td>
+<td>Sin evidencia</td>
+<td>Por verificar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lo que ya cumple:</strong> 3.3.1 identificación de errores;
+3.3.2 etiquetas o instrucciones (cada campo tiene etiqueta visible);
+2.5.7 movimientos de arrastre (ubicar un local también se puede con
+latitud y longitud); interruptor de tema con etiqueta accesible.</p>
+<h2 id="plan-de-corrección">Plan de corrección</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prioridad</th>
+<th>Acción</th>
+<th>Resultado esperado</th>
+<th>Esfuerzo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Oscurecer el color de los botones. Valores de prueba: naranja
+#C2410C (5,18), rojo #C92A2D (5,45), rosa #C93A6B (4,88), azul #2563D6
+(5,48), verde #1F7A44 (5,35), morado #7C4DEB (5,10)</td>
+<td>Texto blanco pasa AA en los seis acentos</td>
+<td>Bajo</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Añadir accessibilityLabel y accessibilityRole a botones de icono,
+tarjetas y chips</td>
+<td>Los controles se anuncian con nombre</td>
+<td>Medio</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Oscurecer el texto secundario en modo claro. Valor de prueba:
+#6B6059 (5,76)</td>
+<td>Pasa AA</td>
+<td>Bajo</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Borde de campo más oscuro. Valor de prueba: #8F8680 (3,57 sobre
+blanco)</td>
+<td>Campos reconocibles</td>
+<td>Bajo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Sustituir emojis y flechas de texto por iconos con etiqueta</td>
+<td>Lectura limpia con TalkBack</td>
+<td>Bajo</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Probar con TalkBack, texto al 200% y zonas táctiles de 24 por 24 px
+mínimo</td>
+<td>Cerrar los tres puntos por verificar</td>
+<td>Medio</td>
+</tr>
+</tbody>
+</table>
+<p>Los valores de color son propuestas calculadas con la misma fórmula;
+falta verlos en pantalla.</p>
+</body>
+</html>

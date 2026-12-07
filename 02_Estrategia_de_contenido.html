@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>FoodMap</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<h1 id="foodmap-documento-de-estrategia-de-contenido">FoodMap —
+Documento de estrategia de contenido</h1>
+<p>7 de diciembre de 2026</p>
+<h2 id="resumen-ejecutivo">Resumen ejecutivo</h2>
+<p>FoodMap necesita una sola voz y un solo vocabulario en sus 46
+pantallas, porque hoy el mismo mensaje se escribe de varias formas. Esta
+estrategia define para quién escribimos, qué decimos, quién lo mantiene
+y cómo se publica.</p>
+<p>FoodMap es una plataforma para descubrir restaurantes en un mapa.
+Tiene app Android, web y backend en Django. Atiende a cuatro públicos:
+comensales, dueños de restaurante, empleados y administradores. Cada
+público lee textos distintos, pero todos deben sentir que hablan con la
+misma marca.</p>
+<p>Tres decisiones guían el documento:</p>
+<ul>
+<li><strong>Un solo tono:</strong> cercano, claro y en tuteo, sin jerga
+técnica ni culpa al usuario.</li>
+<li><strong>Un solo glosario:</strong> una palabra por concepto (por
+ejemplo, siempre «Aún no» para un estado vacío).</li>
+<li><strong>Un solo responsable:</strong> el equipo de producto aprueba
+todo texto nuevo contra la guía de estilo antes de publicarlo.</li>
+</ul>
+<h2 id="audiencias-y-necesidades-de-contenido">Audiencias y necesidades
+de contenido</h2>
+<p>FoodMap tiene cuatro audiencias con tareas muy distintas. Los roles
+salen del backend: usuario, restaurante, empleado y admin.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Audiencia</th>
+<th>Tarea principal</th>
+<th>Qué necesita leer</th>
+<th>Riesgo si el texto falla</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comensal (rol usuario)</td>
+<td>Encontrar dónde comer y decidir</td>
+<td>Nombre, categoría, distancia, horario, menú, reseñas</td>
+<td>Elige mal o abandona el mapa</td>
+</tr>
+<tr class="even">
+<td>Dueño (rol restaurante)</td>
+<td>Publicar su local y administrar su negocio</td>
+<td>Formularios claros, reportes, avisos de error accionables</td>
+<td>Datos mal cargados o ventas mal registradas</td>
+</tr>
+<tr class="odd">
+<td>Empleado</td>
+<td>Cobrar ventas y registrar gastos o clientes</td>
+<td>Botones cortos, estados de caja, permisos visibles</td>
+<td>Errores en caja durante el turno</td>
+</tr>
+<tr class="even">
+<td>Administrador</td>
+<td>Mantener catálogo, usuarios y restaurantes</td>
+<td>Listados, filtros, estados vacíos, confirmaciones</td>
+<td>Borra o asigna algo por error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="objetivos-pilares-y-mensajes-clave">Objetivos, pilares y
+mensajes clave</h2>
+<ol type="1">
+<li>Reducir los errores de formulario que un usuario no sabe
+corregir.</li>
+<li>Lograr que cada estado vacío diga qué hacer a continuación.</li>
+<li>Unificar el vocabulario en todas las pantallas y en la web.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pilar</th>
+<th>Qué significa</th>
+<th>Ejemplo real de la app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claro</td>
+<td>Una idea por mensaje, verbo al inicio</td>
+<td>«Escribe el nombre del plato.»</td>
+</tr>
+<tr class="even">
+<td>Cercano</td>
+<td>Tuteo y frases cortas</td>
+<td>«Tu opinión ayuda a otros»</td>
+</tr>
+<tr class="odd">
+<td>Útil</td>
+<td>Todo mensaje dice qué hacer</td>
+<td>«Agrega al menos un producto.»</td>
+</tr>
+<tr class="even">
+<td>Honesto</td>
+<td>No culpa al usuario ni promete de más</td>
+<td>«No pudimos cargar tu perfil.»</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mensaje central:</strong> «Descubre dónde comer en tu ciudad,
+o muestra tu restaurante al mundo.»</p>
+<h2 id="diagnóstico-del-contenido-actual">Diagnóstico del contenido
+actual</h2>
+<p>La app ya tiene una voz reconocible, pero cuatro inconsistencias
+medidas la debilitan. Se revisó el código de la app móvil (46 pantallas
+y 31 componentes).</p>
+<p><strong>Lo que funciona:</strong> los 111 mensajes de error usan
+tuteo, ninguno usa «usted», y los 44 errores de carga usan la misma
+fórmula «No pudimos…».</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hallazgo</th>
+<th>Medición en el código</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estado vacío con dos fórmulas</td>
+<td>«Aún no» 12 veces y «Todavía no» 3 veces</td>
+<td>Usar siempre «Aún no»</td>
+</tr>
+<tr class="even">
+<td>Acción de entrada con dos formas</td>
+<td>«Inicia sesión» 11 veces y «Iniciar sesión» 3 veces</td>
+<td>Botón en infinitivo, instrucción en imperativo</td>
+</tr>
+<tr class="odd">
+<td>Etiquetas accesibles casi ausentes</td>
+<td>Solo 3 usos de accessibilityLabel</td>
+<td>Ver auditoría de accesibilidad</td>
+</tr>
+<tr class="even">
+<td>Emojis dentro del texto</td>
+<td>30 emojis en cadenas de la interfaz</td>
+<td>Limitarlos a celebración, nunca en errores</td>
+</tr>
+<tr class="odd">
+<td>Flecha de texto «←»</td>
+<td>9 enlaces «← Volver…»</td>
+<td>Icono con etiqueta</td>
+</tr>
+</tbody>
+</table>
+<p>El diagnóstico no mide comprensión real; para eso hace falta una
+prueba con usuarios.</p>
+<h2 id="decisiones-de-estrategia">Decisiones de estrategia</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capa</th>
+<th>Qué contiene</th>
+<th>Dónde vive</th>
+<th>Quién lo mantiene</th>
+<th>Cuándo cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interfaz</td>
+<td>Botones, etiquetas, errores, estados vacíos, onboarding</td>
+<td>Código de la app y la web</td>
+<td>Equipo de producto</td>
+<td>Con cada versión</td>
+</tr>
+<tr class="even">
+<td>Catálogo</td>
+<td>Categorías, restaurantes, platos, fotos</td>
+<td>Base de datos</td>
+<td>Administrador</td>
+<td>Cuando se incorpora un local</td>
+</tr>
+<tr class="odd">
+<td>Contenido del dueño</td>
+<td>Descripción, menú, precios, horario</td>
+<td>Panel del restaurante</td>
+<td>Cada dueño</td>
+<td>A diario</td>
+</tr>
+<tr class="even">
+<td>Contenido del usuario</td>
+<td>Reseñas de 1 a 5 estrellas</td>
+<td>Dentro de cada restaurante</td>
+<td>Comensales, moderadas por el administrador</td>
+<td>Continuo</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>Todo texto nuevo de interfaz se redacta con la guía de estilo y se
+revisa antes de entrar a <code>main</code>.</li>
+<li>Los textos del catálogo los carga solo el administrador.</li>
+<li>Las reseñas se moderan después de publicarse.</li>
+<li>Ningún texto promete algo que el alcance excluye: pagos en línea,
+domicilios y notificaciones push.</li>
+</ol>
+<h2 id="hoja-de-ruta-y-riesgos">Hoja de ruta y riesgos</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Plazo</th>
+<th>Entrega</th>
+<th>Criterio de éxito</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Días 1 a 30</td>
+<td>Unificar «Aún no» e «Inicia sesión», quitar emojis de errores,
+añadir etiquetas accesibles</td>
+<td>0 estados vacíos con «Todavía no»; 0 botones de icono sin
+etiqueta</td>
+</tr>
+<tr class="even">
+<td>Días 31 a 60</td>
+<td>Publicar guía de estilo y glosario; revisar textos en cada pull
+request</td>
+<td>Todo texto nuevo cita una regla</td>
+</tr>
+<tr class="odd">
+<td>Días 61 a 90</td>
+<td>Prueba de comprensión con 5 comensales y 3 dueños</td>
+<td>Completan registro y primera reseña sin ayuda</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Riesgos</strong></p>
+<ul>
+<li>Un solo desarrollador mantiene todo. Mitigación: la guía vive en el
+repositorio.</li>
+<li>Los textos viven en el código. Mitigación: agrupar los cambios de
+texto en cada versión.</li>
+<li>El catálogo actual tiene 9 restaurantes y 0 platos. Mitigación:
+priorizar la carga de platos con los dueños.</li>
+</ul>
+</body>
+</html>
