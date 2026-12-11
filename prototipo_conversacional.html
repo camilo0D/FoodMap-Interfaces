@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prototipo conversacional FoodMap</title>
+<style>
+body{margin:0;background:#fff;color:#000;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{max-width:560px;margin:0 auto;padding:16px 20px}
+a{color:#000;font-weight:600}
+h1{font-size:26px;margin:8px 0}
+#chat{border:2px solid #000;border-radius:16px;padding:16px;min-height:360px;display:flex;flex-direction:column;gap:10px}
+.b{max-width:85%;padding:10px 14px;border-radius:14px;border:2px solid #000}
+.bot{align-self:flex-start;background:#fff}.yo{align-self:flex-end;background:#EDEDED}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+button{font:inherit;color:#000;background:#fff;border:2px solid #000;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+button:hover{background:#EDEDED}button:focus-visible,input:focus-visible{outline:3px solid #000;outline-offset:2px}
+input{font:inherit;color:#000;border:2px solid #000;border-radius:10px;padding:10px;min-height:44px;flex:1}
+form{display:flex;gap:8px;margin-top:12px}
+.nota{font-size:14px}
+</style></head><body>
+<header><p><a href="index.html">Volver al portafolio</a></p><h1>Prototipo conversacional</h1>
+<p class="nota">Prototipo de diseño de contenido: FoodMap todavía no tiene asistente. Recorre los cuatro turnos con los botones o escribe en el cuadro para ver la rama de error.</p></header>
+<main><div id="chat" role="log" aria-live="polite"></div>
+<form id="f"><label for="t" style="position:absolute;left:-9999px">Escribe un mensaje</label><input id="t" autocomplete="off" placeholder="Escribe aquí o usa los botones"><button type="submit">Enviar</button></form>
+<p><button id="r" type="button">Reiniciar</button></p></main>
+<script>
+const chat=document.getElementById('chat');
+const cats={pizza:'Pizzería',sushi:'Sushi',paisa:'Comida típica'};
+const rest={pizza:['Pizza Napolitana · 4,5','Il Forno · 4,2','La Masa · 4,0'],sushi:['Sushi Mar · 4,6','Nori · 4,3','Kai · 4,1'],paisa:['La Fonda Paisa · 4,1','El Fogón · 4,4','Sazón Local · 4,0']};
+let cat=null,cerca=false;
+function msg(t,c){const d=document.createElement('div');d.className='b '+c;d.textContent=t;chat.appendChild(d);return d}
+function ops(list){const w=document.createElement('div');w.className='ops';list.forEach(([l,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>{w.remove();msg(l,'yo');fn()};w.appendChild(b)});chat.appendChild(w);w.querySelector('button').focus()}
+function turno1(){msg('¡Hola! Soy el asistente de FoodMap. ¿Qué se te antoja hoy?','bot');ops(Object.entries(cats).map(([k,v])=>[v,()=>{cat=k;turno2()}]))}
+function turno2(){msg('¿Quieres ver lo que hay cerca de ti?','bot');ops([['Sí, usar mi ubicación',()=>{cerca=true;turno3()}],['No, mostrar todo',()=>{cerca=false;msg('Sin problema. Te muestro todos los restaurantes de la categoría.','bot');turno3()}]])}
+function turno3(){msg('Encontré 3 lugares para ti.'+(cerca?' Ordenados por distancia.':''),'bot');rest[cat].forEach(r=>msg(r,'bot'));ops([['Ver el primero',turno4],['Elegir otra categoría',()=>{msg('Aún no hay más restaurantes en esta categoría. Elige otra:','bot');turno1b()}]])}
+function turno1b(){ops(Object.entries(cats).map(([k,v])=>[v,()=>{cat=k;turno2()}]))}
+function turno4(){msg('¿Te sirvió? Cuéntanos tu experiencia cuando vayas.','bot');ops([['Dejar reseña',()=>{msg('Elige una calificación de 1 a 5 estrellas.','bot');ops([1,2,3,4,5].map(n=>[n+' de 5',()=>msg('Gracias. Tu opinión ayuda a otros.','bot')]))}],['Ahora no',()=>msg('Listo. Aquí estaré cuando quieras volver.','bot')]])}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const i=document.getElementById('t');if(!i.value.trim())return;msg(i.value,'yo');i.value='';msg('No te entendí bien. Elige una de estas opciones:','bot');turno1b()};
+document.getElementById('r').onclick=()=>{chat.innerHTML='';turno1()};
+turno1();
+</script></body></html>

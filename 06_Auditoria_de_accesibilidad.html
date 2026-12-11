@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="estilo.css" />
 </head>
 <body>
-<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">Volver al portafolio</a></p>
 <h1 id="foodmap-auditoría-de-accesibilidad-wcag-2.2">FoodMap — Auditoría
 de accesibilidad (WCAG 2.2)</h1>
 <h2 id="alcance-y-método">Alcance y método</h2>
@@ -40,6 +40,10 @@ estados vacíos.</p>
 <p><strong>Cómo se midió:</strong> relación de contraste con la fórmula
 de luminancia relativa de WCAG. AA exige 4,5 a 1 para texto normal y 3 a
 1 para texto grande y componentes de interfaz.</p>
+<p><strong>Evidencia usada:</strong> medición de contraste (cálculo),
+revisión del código (búsquedas de texto) y revisión de patrones
+engañosos. No se usaron analítica de uso ni entrevistas; se incluyen en
+el plan como siguiente paso.</p>
 <p><strong>Qué no se verificó:</strong> tamaño de zonas táctiles, orden
 del foco con TalkBack, escalado de texto del sistema y comportamiento en
 dispositivo físico.</p>
@@ -288,6 +292,76 @@ claro, con valores entre 4,36 y 4,48.</p>
 3.3.2 etiquetas o instrucciones (cada campo tiene etiqueta visible);
 2.5.7 movimientos de arrastre (ubicar un local también se puede con
 latitud y longitud); interruptor de tema con etiqueta accesible.</p>
+<h2 id="ética-patrones-engañosos-y-lenguaje-inclusivo">Ética: patrones
+engañosos y lenguaje inclusivo</h2>
+<p>Un patrón engañoso (o «dark pattern») es una decisión de interfaz que
+empuja o engaña a la persona para que tome una decisión que no quería.
+Se revisaron los textos de la app contra los tipos de patrones descritos
+en la literatura (Mathur et al., 2019, y el catálogo de Brignull)
+buscando urgencia o escasez falsas, culpa al rechazar, costos ocultos,
+casillas premarcadas y dificultad para salir.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>N.º</th>
+<th>Hallazgo</th>
+<th>Evidencia</th>
+<th>Riesgo</th>
+<th>Alternativa ética</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10</td>
+<td>No se encontró urgencia, escasez, culpa al rechazar ni costos
+ocultos</td>
+<td>0 coincidencias en la búsqueda de esos textos</td>
+<td>Ninguno detectado</td>
+<td>Mantener la regla 10 de la guía de estilo</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>No hay un enlace visible a términos ni a política de privacidad en
+el registro, aunque la app usa correo y ubicación</td>
+<td>Búsqueda de «términos» y «privacidad» sin resultados</td>
+<td>Consentimiento poco informado</td>
+<td>Añadir enlace a una política breve y clara antes de «Crear mi
+cuenta»</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>No se encontró una opción para eliminar la cuenta</td>
+<td>Búsqueda de «eliminar cuenta» sin resultados</td>
+<td>Dificultad para salir</td>
+<td>Añadir «Eliminar mi cuenta» en el perfil con confirmación clara</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Las etiquetas de calificación con emoji («¡Una joya! 🏆») pueden
+empujar a calificar alto</td>
+<td>Textos de la pantalla de reseña</td>
+<td>Sesgo en las reseñas</td>
+<td>Usar palabras neutras de 1 a 5 y dejar el emoji solo al enviar</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>El saludo «Bienvenido de nuevo» y «dueño» (16 usos) usan masculino
+genérico</td>
+<td>Búsqueda en el código</td>
+<td>Lenguaje excluyente</td>
+<td>«Te damos la bienvenida» y «tu restaurante»</td>
+</tr>
+</tbody>
+</table>
+<p>Los hallazgos 11 y 12 se basan en que la búsqueda no halló esos
+elementos en el código; deben confirmarse en la app instalada.</p>
 <h2 id="plan-de-corrección">Plan de corrección</h2>
 <table>
 <colgroup>

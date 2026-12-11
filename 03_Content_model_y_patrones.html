@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="estilo.css" />
 </head>
 <body>
-<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">← Volver al portafolio</a></p>
+<p style="max-width:980px;margin:0 auto;padding:16px 24px"><a href="index.html">Volver al portafolio</a></p>
 <h1 id="foodmap-content-model-y-patrones-de-contenido">FoodMap — Content
 model y patrones de contenido</h1>
 <h2 id="content-model">Content model</h2>
@@ -198,5 +198,111 @@ FoodMap.»</td>
 </tr>
 </tbody>
 </table>
+<h2 id="metadatos">Metadatos</h2>
+<p>Todos los tipos de contenido heredan los mismos metadatos del tipo
+base. Esto permite filtrar, ordenar y recuperar contenido de forma
+uniforme.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metadato</th>
+<th>Función</th>
+<th>Valores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identificador</td>
+<td>Referencia única e imposible de adivinar</td>
+<td>UUID</td>
+</tr>
+<tr class="even">
+<td>Orden</td>
+<td>Posición manual dentro de una lista</td>
+<td>Número entero</td>
+</tr>
+<tr class="odd">
+<td>Estado</td>
+<td>Si el contenido está activo</td>
+<td>Activo o inactivo</td>
+</tr>
+<tr class="even">
+<td>Borrado lógico (fecha)</td>
+<td>Oculta el contenido sin perderlo</td>
+<td>Fecha o vacío</td>
+</tr>
+<tr class="odd">
+<td>Creado el / Actualizado el</td>
+<td>Trazabilidad y moderación</td>
+<td>Fecha y hora</td>
+</tr>
+</tbody>
+</table>
+<h2 id="taxonomía">Taxonomía</h2>
+<p>La taxonomía son los vocabularios cerrados que la app usa para
+clasificar. Cada valor se escribe igual en el reporte, la pantalla y la
+base de datos.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vocabulario</th>
+<th>Valores</th>
+<th>Se usa en</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Categoría de restaurante</td>
+<td>17 categorías cargadas en producción (administrables)</td>
+<td>Mapa, filtros, fichas</td>
+</tr>
+<tr class="even">
+<td>Rol de usuario</td>
+<td>Usuario, restaurante, empleado, admin</td>
+<td>Permisos y menús</td>
+</tr>
+<tr class="odd">
+<td>Tipo de venta</td>
+<td>Mostrador, mesa, domicilio</td>
+<td>Caja y ventas</td>
+</tr>
+<tr class="even">
+<td>Medio de pago</td>
+<td>Efectivo, transferencia</td>
+<td>Ventas, gastos, caja</td>
+</tr>
+<tr class="odd">
+<td>Categoría de gasto</td>
+<td>Insumos y compras, servicios, arriendo, nómina y personal,
+otros</td>
+<td>Gastos y reportes</td>
+</tr>
+<tr class="even">
+<td>Movimiento de inventario</td>
+<td>Entrada, salida, ajuste</td>
+<td>Inventario</td>
+</tr>
+<tr class="odd">
+<td>Calificación</td>
+<td>Enteros de 1 a 5</td>
+<td>Reseñas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="patrones-reutilizables">Patrones reutilizables</h2>
+<p>Los siete patrones de la tabla anterior se reutilizan así: el estado
+vacío «Aún no…» aparece 12 veces, los mensajes de error suman 111
+llamadas en la app y los errores de carga con «No pudimos…» son 44.
+Definir cada patrón una vez evita reescribirlo en cada pantalla.</p>
 </body>
 </html>
